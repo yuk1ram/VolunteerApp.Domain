@@ -1,20 +1,36 @@
-﻿using VolunteerApp.Domain.Generics;
-using VolunteerApp.Domain.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using VolunteerApp.Data;
 
 namespace VolunteerApp.Web.Services;
 
+/// <summary>Строка отчёта.</summary>
+public record ReportRow(string Volunteer, string Project, decimal TotalHours);
+
+/// <summary>Сервис отчётов.</summary>
 public class DashboardService
 {
-    private readonly List<IRepository<Project>> _repos = new();
+    private readonly AppDbContext _db;
+    public DashboardService(AppDbContext db) => _db = db;
 
-    public void Register(IRepository<Project> repo) => _repos.Add(repo);
-
-    public IReadOnlyList<string> GetAllProjectTitles()
+    /// <summary>Сводка по подтверждённым часам.</summary>
+    public async Task<List<ReportRow>> GetSummaryAsync()
     {
-        var result = new List<string>();
-        foreach (var repo in _repos)
-            foreach (var p in repo.GetSorted())
-                result.Add(p.Title);
-        return result;
+        var raw = await _db.ActivityLogs
+            .Where(a => a.Status == "Approved")
+            .Select(a => new
+            {
+                VolunteerName = a.Volunteer!.FullName,
+                ProjectTitle = a.Project!.Title,
+                a.Hours
+            })
+            .ToListAsync();
+        return raw
+            .GroupBy(x => new { x.VolunteerName, x.ProjectTitle })
+            .Select(g => new ReportRow(
+                g.Key.VolunteerName,
+                g.Key.ProjectTitle,
+                g.Sum(x => x.Hours)))
+            .OrderBy(r => r.Volunteer)
+            .ToList();
     }
 }

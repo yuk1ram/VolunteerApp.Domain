@@ -1,10 +1,20 @@
-﻿namespace VolunteerApp.Domain.Models;
+﻿using System.ComponentModel.DataAnnotations;
 
-/// <summary>Волонтёр — пользователь, который подаёт заявки.</summary>
+namespace VolunteerApp.Domain.Models;
+
+/// <summary>Волонтёр.</summary>
 public class Volunteer
 {
     public int Id { get; set; }
-    public string FullName { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public ICollection<Application> Applications { get; set; } = new List<Application>();
+
+    [Required, StringLength(200)]
+    public string FullName { get; set; } = "";
+
+    [Required, EmailAddress]
+    public string Email { get; set; } = "";
+
+    [Range(14, 100)]
+    public int Age { get; set; }
+
+    public string Skills { get; set; } = "";
 }

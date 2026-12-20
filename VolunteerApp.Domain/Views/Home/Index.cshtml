@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Волонтёр-Портал";
+}
+<div class="container py-4">
+    <h1>Волонтёр-Портал</h1>
+    <p class="lead">Управление проектами, волонтёрами и учётом часов.</p>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" asp-controller="Volunteers" asp-action="Index">Волонтёры</a>
+        <a class="btn btn-success" asp-controller="Applications" asp-action="Submit" asp-route-projectId="1">Подать заявку</a>
+        <a class="btn btn-outline-secondary" asp-controller="Reports" asp-action="Index">Отчёты</a>
+    </div>
+</div>

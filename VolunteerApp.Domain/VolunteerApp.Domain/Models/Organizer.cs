@@ -1,10 +1,9 @@
 ﻿namespace VolunteerApp.Domain.Models;
 
-/// <summary>Организатор — создаёт проекты.</summary>
+/// <summary>Организатор.</summary>
 public class Organizer
 {
     public int Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public ICollection<Project> Projects { get; set; } = new List<Project>();
+    public string FullName { get; set; } = "";
+    public string Email { get; set; } = "";
 }

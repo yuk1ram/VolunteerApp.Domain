@@ -1,0 +1,19 @@
+﻿@model List<VolunteerApp.Web.Services.ReportRow>
+<div class="container py-4">
+    <h1>Сводный отчет по часам</h1>
+    <table class="table table-striped">
+        <thead class="table-light">
+            <tr><th>Волонтер</th><th>Проект</th><th>Всего часов</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Volunteer</td>
+                    <td>@r.Project</td>
+                    <td>@r.TotalHours</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

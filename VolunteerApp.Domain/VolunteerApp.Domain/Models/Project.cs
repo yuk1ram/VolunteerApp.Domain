@@ -1,15 +1,33 @@
-﻿namespace VolunteerApp.Domain.Models;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace VolunteerApp.Domain.Models;
 
 /// <summary>Волонтёрский проект.</summary>
-public class Project : IComparable<Project>
+public class Project
 {
     public int Id { get; set; }
-    public string Title { get; set; } = string.Empty;
-    public int MaxParticipants { get; set; }
-    public int OrganizerId { get; set; }
-    public Organizer? Organizer { get; set; }
-    public ICollection<Application> Applications { get; set; } = new List<Application>();
 
-    public int CompareTo(Project? other)
-        => other is null ? 1 : string.Compare(Title, other.Title, StringComparison.Ordinal);
+    [Required(ErrorMessage = "Введите название проекта")]
+    [StringLength(200)]
+    public string Title { get; set; } = "";
+
+    [StringLength(2000)]
+    public string Description { get; set; } = "";
+
+    /// <summary>Категория работ (Экология, Социальная помощь и т.д.).</summary>
+    public string Category { get; set; } = "Другое";
+
+    [DataType(DataType.Date)]
+    public DateTime StartDate { get; set; } = DateTime.Today;
+
+    [DataType(DataType.Date)]
+    public DateTime EndDate { get; set; } = DateTime.Today.AddDays(7);
+
+    public string Location { get; set; } = "";
+
+    [Range(1, 1000, ErrorMessage = "Количество участников от 1 до 1000")]
+    public int MaxParticipants { get; set; } = 10;
+
+    /// <summary>Статус: Planned / Active / Completed.</summary>
+    public string Status { get; set; } = "Planned";
 }
