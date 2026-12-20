@@ -4,43 +4,69 @@ using VolunteerApp.Domain.Models;
 
 namespace VolunteerApp.Web.Controllers;
 
-/// <summary>Проекты.</summary>
+/// <summary>Контроллер для управления волонтёрскими проектами.</summary>
 public class ProjectsController : Controller
 {
     private readonly AppDbContext _db;
-    public ProjectsController(AppDbContext db) => _db = db;
+
+    /// <summary>Конструктор контроллера.</summary>
+    /// <param name="db">Контекст базы данных.</param>
+    public ProjectsController(AppDbContext db)
+    {
+        _db = db;
+    }
 
     /// <summary>Список всех проектов.</summary>
     public IActionResult Index()
-        => View(_db.Projects.OrderByDescending(p => p.Id).ToList());
+    {
+        var projects = _db.Projects
+            .OrderByDescending(p => p.Id)
+            .ToList();
+        return View(projects);
+    }
 
-    /// <summary>Форма создания нового проекта.</summary>
+    /// <summary>Форма создания нового проекта (GET).</summary>
     public IActionResult Create()
-        => View(new Project
+    {
+        // Значения по умолчанию для формы
+        var model = new Project
         {
             StartDate = DateTime.Today,
             EndDate = DateTime.Today.AddDays(7),
             MaxParticipants = 10,
-            Status = "Planned",
-            Category = "Экология"
-        });
+            Category = "Экология",
+            Status = "Planned"
+        };
+        return View(model);
+    }
 
-    /// <summary>Сохранение проекта с проверкой дат и названия.</summary>
+    /// <summary>Сохранение нового проекта (POST).</summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Create(Project p)
+    public IActionResult Create(Project project)
     {
-        if (p.EndDate < p.StartDate)
-            ModelState.AddModelError(nameof(p.EndDate), "Дата окончания не может быть раньше даты начала");
+        // Проверка дат
+        if (project.EndDate < project.StartDate)
+        {
+            ModelState.AddModelError(nameof(Project.EndDate),
+                "Дата окончания не может быть раньше даты начала.");
+        }
 
-        if (string.IsNullOrWhiteSpace(p.Title))
-            ModelState.AddModelError(nameof(p.Title), "Введите название проекта");
+        // Проверка названия
+        if (string.IsNullOrWhiteSpace(project.Title))
+        {
+            ModelState.AddModelError(nameof(Project.Title),
+                "Введите название проекта.");
+        }
 
         if (!ModelState.IsValid)
-            return View(p);
+        {
+            return View(project);
+        }
 
-        _db.Projects.Add(p);
+        _db.Projects.Add(project);
         _db.SaveChanges();
+
         return RedirectToAction(nameof(Index));
     }
 }

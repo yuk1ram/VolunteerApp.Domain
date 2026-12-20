@@ -1,0 +1,61 @@
+﻿@model VolunteerApp.Domain.Models.Project
+<div class="container py-4" style="max-width:700px">
+    <h1>Создать волонтёрский проект</h1>
+    <form method="post" asp-action="Create" class="card p-4 shadow-sm">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label class="form-label fw-bold" asp-for="Title">Название проекта</label>
+            <input class="form-control" asp-for="Title" placeholder="Например: Экологическая акция «Чистый парк»" />
+            <span class="text-danger" asp-validation-for="Title"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" asp-for="Description">Описание</label>
+            <textarea class="form-control" asp-for="Description" rows="3"></textarea>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" asp-for="Category">Категория</label>
+                <select class="form-select" asp-for="Category">
+                    <option>Экология</option>
+                    <option>Социальная помощь</option>
+                    <option>Образование</option>
+                    <option>Медицина</option>
+                    <option>Другое</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" asp-for="Status">Статус</label>
+                <select class="form-select" asp-for="Status">
+                    <option value="Planned">Запланирован</option>
+                    <option value="Active">Активен</option>
+                    <option value="Completed">Завершён</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" asp-for="StartDate">Дата начала</label>
+                <input class="form-control" asp-for="StartDate" type="date" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" asp-for="EndDate">Дата окончания</label>
+                <input class="form-control" asp-for="EndDate" type="date" />
+                <span class="text-danger" asp-validation-for="EndDate"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8 mb-3">
+                <label class="form-label" asp-for="Location">Место</label>
+                <input class="form-control" asp-for="Location" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label" asp-for="MaxParticipants">Макс. участников</label>
+                <input class="form-control" asp-for="MaxParticipants" type="number" min="1" max="1000" />
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-success" type="submit">Сохранить</button>
+            <a class="btn btn-secondary" asp-action="Index">Назад</a>
+        </div>
+    </form>
+</div>

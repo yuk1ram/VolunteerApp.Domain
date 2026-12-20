@@ -24,6 +24,7 @@ public class DashboardService
                 a.Hours
             })
             .ToListAsync();
+
         return raw
             .GroupBy(x => new { x.VolunteerName, x.ProjectTitle })
             .Select(g => new ReportRow(

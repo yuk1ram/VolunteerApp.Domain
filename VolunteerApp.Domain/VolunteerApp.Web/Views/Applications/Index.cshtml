@@ -1,0 +1,59 @@
+﻿@model List<VolunteerApp.Domain.Models.Application>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Заявки на проекты</h1>
+        <a class="btn btn-success" asp-action="Submit">+ Подать заявку</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Заявок пока нет.</div>
+    }
+    else
+    {
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Волонтёр</th>
+                    <th>Проект</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Подтверждение</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.Id</td>
+                        <td>@a.Volunteer?.FullName</td>
+                        <td>@a.Project?.Title</td>
+                        <td>@a.AppliedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <span class="badge @(a.Status == "Approved" ? "bg-success" : a.Status == "Rejected" ? "bg-danger" : "bg-warning text-dark")">
+                                @a.Status
+                            </span>
+                        </td>
+                        <td>
+                            @if (a.Status == "Pending")
+                            {
+                                <form method="post" asp-action="Confirm" class="d-inline-flex gap-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@a.Id" />
+                                    <input type="number" name="hours" value="4" min="0.5" max="24" step="0.5" class="form-control form-control-sm" style="width:80px" />
+                                    <button class="btn btn-sm btn-success" type="submit">Подтвердить</button>
+                                </form>
+                                <form method="post" asp-action="Reject" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@a.Id" />
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Отклонить</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

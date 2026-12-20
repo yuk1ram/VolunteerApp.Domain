@@ -14,7 +14,6 @@ public class Project
     [StringLength(2000)]
     public string Description { get; set; } = "";
 
-    /// <summary>Категория работ (Экология, Социальная помощь и т.д.).</summary>
     public string Category { get; set; } = "Другое";
 
     [DataType(DataType.Date)]
@@ -28,6 +27,5 @@ public class Project
     [Range(1, 1000, ErrorMessage = "Количество участников от 1 до 1000")]
     public int MaxParticipants { get; set; } = 10;
 
-    /// <summary>Статус: Planned / Active / Completed.</summary>
     public string Status { get; set; } = "Planned";
 }

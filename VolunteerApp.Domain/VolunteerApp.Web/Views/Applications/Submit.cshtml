@@ -1,0 +1,48 @@
+﻿@{
+    var projects = (List<VolunteerApp.Domain.Models.Project>)ViewBag.Projects;
+    var volunteers = (List<VolunteerApp.Domain.Models.Volunteer>)ViewBag.Volunteers;
+    int selectedProjectId = (int?)ViewBag.SelectedProjectId ?? 0;
+}
+<div class="container py-4" style="max-width:600px">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Подать заявку на проект</h2>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-controller="Applications" asp-action="Submit">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Проект</label>
+                    <select class="form-select" name="projectId" required>
+                        <option value="">-- Выберите проект --</option>
+                        @foreach (var p in projects)
+                        {
+                            if (p.Id == selectedProjectId)
+                            {
+                                <option value="@p.Id" selected>@p.Title (@p.Location)</option>
+                            }
+                            else
+                            {
+                                <option value="@p.Id">@p.Title (@p.Location)</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Волонтёр</label>
+                    <select class="form-select" name="volunteerId" required>
+                        <option value="">-- Выберите волонтёра --</option>
+                        @foreach (var v in volunteers)
+                        {
+                            <option value="@v.Id">@v.FullName</option>
+                        }
+                    </select>
+                </div>
+
+                <button class="btn btn-success w-100" type="submit">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+</div>

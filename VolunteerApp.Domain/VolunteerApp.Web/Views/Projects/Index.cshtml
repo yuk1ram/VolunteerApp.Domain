@@ -1,0 +1,27 @@
+﻿@model List<VolunteerApp.Domain.Models.Project>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Проекты</h1>
+        <a class="btn btn-success" asp-action="Create">+ Создать проект</a>
+    </div>
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr><th>ID</th><th>Название</th><th>Категория</th><th>Период</th><th>Место</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td><strong>@p.Title</strong></td>
+                    <td><span class="badge bg-secondary">@p.Category</span></td>
+                    <td>@p.StartDate.ToString("dd.MM.yyyy") — @p.EndDate.ToString("dd.MM.yyyy")</td>
+                    <td>@p.Location</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary" asp-controller="Applications" asp-action="Submit" asp-route-projectId="@p.Id">Подать заявку</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

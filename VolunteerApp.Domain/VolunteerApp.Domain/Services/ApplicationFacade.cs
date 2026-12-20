@@ -15,7 +15,10 @@ public class ApplicationFacade
         _logs = logs;
     }
 
-    /// <summary>Создать заявку (часы пока НЕ начисляются).</summary>
+    /// <summary>Все заявки.</summary>
+    public Task<List<Application>> GetAllAsync() => _apps.GetAllAsync();
+
+    /// <summary>Подать заявку (часы не начисляются до подтверждения).</summary>
     public async Task<bool> SubmitAsync(int volunteerId, int projectId)
     {
         var existing = await _apps.FindAsync(a => a.VolunteerId == volunteerId && a.ProjectId == projectId);
@@ -25,7 +28,8 @@ public class ApplicationFacade
         {
             VolunteerId = volunteerId,
             ProjectId = projectId,
-            Status = "Pending"
+            Status = "Pending",
+            AppliedAt = DateTime.UtcNow
         });
         return true;
     }
@@ -44,11 +48,18 @@ public class ApplicationFacade
             VolunteerId = app.VolunteerId,
             ProjectId = app.ProjectId,
             Hours = hours,
+            Date = DateTime.Today,
             Description = "Подтверждённая заявка",
             Status = "Approved"
         });
     }
 
-    /// <summary>Получить все заявки.</summary>
-    public Task<List<Application>> GetAllAsync() => _apps.GetAllAsync();
+    /// <summary>Отклонить заявку.</summary>
+    public async Task RejectAsync(int applicationId)
+    {
+        var app = await _apps.GetByIdAsync(applicationId);
+        if (app == null) return;
+        app.Status = "Rejected";
+        await _apps.UpdateAsync(app);
+    }
 }
